@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarGreen - Find Your Future</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">🎓 ScholarGreen</div>
+            <nav>
+                <ul id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#scholarships">Browse</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn-primary">Post a Scholarship</a>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div> <div class="hero-content text-center">
+            <h1>Fund Your Future With <span class="highlight">Scholar Green </span></h1>
+            <p>Explore thousands of verified scholarships, grants, and financial aid opportunities designed to help you succeed without the burden of debt.</p>
+            <div class="hero-buttons">
+                <a href="#scholarships" class="btn-white">Find Scholarships</a>
+                <a href="#about" class="btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white" id="about">
+        <div class="container">
+          <h2 class="section-title text-center">About ScholarGreen</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    At ScholarGreen, we believe that education is a fundamental human right, not a privilege reserved for the wealthy. Our platform was born out of a simple observation: millions of dollars in scholarship funds go unclaimed every year simply because students don't know they exist. We are bridging the gap between talent and opportunity.
+                    <br><br>
+                    Our mission is to empower the next generation of leaders, innovators, and creators by removing the financial barriers to higher education. We meticulously verify every scholarship listing to ensure safety and authenticity, saving students time and protecting them from scams. Whether you are a high school senior, a returning adult learner, or a graduate researcher, ScholarGreen is your trusted partner in navigating the complex landscape of financial aid.
+                    <br><br>
+                    We are more than just a search engine; we are a movement dedicated to educational equity. By leveraging technology and community partnerships, we aim to democratize access to funding, ensuring that every student has the resources to chase their dreams and build a better future for themselves and their communities.
+                </p>
+                
+                <h3 class="sdg-title">Committed to UN Sustainable Development Goals</h3>
+                <div class="sdg-grid">
+                    <div class="sdg-card" style="background-color: #C5192D;">
+                        <span>1</span> No Poverty
+                    </div>
+                    <div class="sdg-card" style="background-color: #C5192D;">
+                        <span>4</span> Quality Education
+                    </div>
+                    <div class="sdg-card" style="background-color: #FF3A21;">
+                        <span>5</span> Gender Equality
+                    </div>
+                    <div class="sdg-card" style="background-color: #A21942;">
+                        <span>8</span> Decent Work
+                    </div>
+                    <div class="sdg-card" style="background-color: #DD1367;">
+                        <span>10</span> Reduced Inequality
+                    </div>
+                    <div class="sdg-card" style="background-color: #19486A;">
+                        <span>17</span> Partnerships
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <section class="search-section" id="scholarships">
+    <div class="container search-container">
+
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search for scholarships " 
+            autocomplete="off"
+        >
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="STEM">STEM</option>
+            <option value="Arts">Arts & Humanities</option>
+            <option value="Business">Business</option>
+            <option value="Sports">Sports</option>
+            <option value="Health">Healthcare</option>
+        </select>
+
+        <select id="amountFilter">
+            <option value="All">Any Amount</option>
+            <option value="1000">Under $1,000</option>
+            <option value="5000">$1,000 - $5,000</option>
+            <option value="10000">$5,000 - $10,000</option>
+            <option value="high">Over $10,000</option>
+        </select>
+    </div>
+</section>
+
+  
+    <section class="results-section">
+        <div class="container">
+            <h2 id="countDisplay" class="section-title">Available Scholarships</h2>
+            <div id="scholarshipGrid" class="grid-container">
+                </div>
+            <div id="noResults" class="hidden"><p>No scholarships found.</p></div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light" id="team">
+        <div class="container">
+            <h2 class="section-title text-center">Meet the Team</h2>
+            <p class="text-center subtitle">Passionate individuals working together to bring innovation to life.</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Team Member">
+                    <h3>Alex Johnson</h3>
+                    <p>Founder & CEO</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="Team Member">
+                    <h3>Sarah Lee</h3>
+                    <p>Head of Partnerships</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus" alt="Team Member">
+                    <h3>Marcus Reid</h3>
+                    <p>Senior Developer</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jessica" alt="Team Member">
+                    <h3>Jessica Wu</h3>
+                    <p>Student Success Lead</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white" id="faq">
+        <div class="container">
+            <h2 class="section-title text-center">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        1. What is ScholarGreen and how does it help students find scholarships?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ScholarGreen is a centralized platform that aggregates verified scholarship opportunities from around the web. We help students by providing advanced search filters, deadline tracking, and safe, direct links to application portals, saving you hours of research time.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        2. Who is eligible for ScholarGreen scholarships?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our database includes opportunities for everyone! We have scholarships for high school students, undergraduates, graduate students, and even Ph.D. candidates. Filters allow you to search based on your specific eligibility criteria.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        3. How do I apply for a scholarship on ScholarGreen?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>ScholarGreen is a finder tool. When you find a scholarship you like, click the "Apply Now" button. This will redirect you to the official provider's website where you can submit your application securely.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        4. What type of scholarships does ScholarGreen offer?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a wide variety including Merit-based, Need-based, Athletic, Creative Arts, STEM-specific, and minority-focused scholarships. We also list grants that do not need to be repaid.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        5. Is ScholarGreen free to use?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! ScholarGreen is 100% free for students. We believe access to financial aid information should never come with a price tag.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">What Students Say</h2>
+            <div class="rating-grid">
+                <div class="rating-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"I found a $5,000 grant I never knew existed. This site is a lifesaver!"</p>
+                    <h4>- Emily R.</h4>
+                </div>
+                <div class="rating-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Clean, easy to use, and no spam. Finally a scholarship site that works."</p>
+                    <h4>- David K.</h4>
+                </div>
+                <div class="rating-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"The filters helped me find STEM scholarships specifically for women."</p>
+                    <h4>- Aisha M.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title text-center">Contact Us</h2>
+            <p class="text-center subtitle" style="color: white; opacity: 0.9;">Do you have questions or feedback? Reach out to us and we'll get back to you in less than 48 hr.</p>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent! We will reply within 48 hours.');">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>ScholarGreen</h3>
+                <p>Connecting students with the financial resources they need to succeed.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Subscribe</h3>
+                <form class="footer-form">
+                    <input type="email" placeholder="Email address">
+                    <button>Go</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ScholarGreen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="applyModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Scholarship Application</h2>
+            <p>Please fill in your details to apply.</p>
+            
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label>Selected Scholarship</label>
+                    <input type="text" id="appScholarshipName" readonly style="background-color: #e5e7eb; cursor: not-allowed;">
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="appName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="appEmail" placeholder="Enter your email" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+    <script src="script.js"></script>
+</body>
+</html>
