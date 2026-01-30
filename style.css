@@ -1,5 +1,5 @@
 /* =========================================
-   1. GLOBAL VARIABLES & RESET (UPDATED)
+   1. GLOBAL VARIABLES & RESET 
    ========================================= */
 :root {
     --primary-color: #16a34a;
@@ -489,7 +489,7 @@ input:focus, select:focus {
 }
 
 /* =========================================
-   7. FAQ SECTION (Accordion)
+   7. FAQ SECTION 
    ========================================= */
 .faq-container {
     max-width: 800px;
@@ -532,7 +532,6 @@ input:focus, select:focus {
     line-height: 1.6;
 }
 
-/* When Active Class is added by JS */
 .faq-item.active .faq-answer {
     max-height: 200px; 
     padding-bottom: 20px;
@@ -728,60 +727,13 @@ input:focus, select:focus {
     color: #9ca3af;
 }
 
-/* =========================================
-   11. MOBILE RESPONSIVE
-   ========================================= */
-@media (max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-    }
-
-    .menu-icon {
-        display: block; 
-    }
-
-    nav ul {
-        display: none; 
-        width: 100%;
-        flex-direction: column;
-        text-align: center;
-        padding-top: 20px;
-    }
-
-   
-    nav ul.active {
-        display: flex;
-    }
-
-    .hero-container {
-        flex-direction: column-reverse; 
-        text-align: center;
-        gap: 30px;
-    }
-
-    .hero h1 {
-        font-size: 2.5rem;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .search-container {
-        flex-direction: column;
-    }
-
-    .contact-form {
-        padding: 25px;
-    }
-}
 
 /* =========================================
    APPLICATION MODAL (POPUP FORM)
    ========================================= */
 .modal {
     position: fixed;
-    z-index: 2000; /* Sabse upar dikhna chahiye */
+    z-index: 2000; 
     left: 0;
     top: 0;
     width: 100%;
@@ -844,4 +796,102 @@ input:focus, select:focus {
     margin-bottom: 5px;
     font-weight: 600;
     color: var(--text-dark);
+}
+
+/* =========================================
+   1. GLOBAL BUTTON VISIBILITY (Desktop Default)
+   ========================================= */
+/* Desktop par mobile wala button chupa rahega */
+.mobile-btn {
+    display: none;
+}
+/* Desktop par header wala button dikhega */
+.desktop-btn {
+    display: block;
+}
+
+/* =========================================
+   2. MOBILE RESPONSIVE FIXES 
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* --- A. Navbar & Header Layout --- */
+    .navbar {
+        position: relative; /* Menu iske niche aayega */
+        flex-wrap: nowrap;  /* Logo aur Icon ek line mein rahenge */
+        justify-content: space-between; /* Logo Left, Icon Right automatic set ho jayenge */
+    }
+
+    /* Hamburger Icon settings */
+    .menu-icon {
+        display: block;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--text-dark);
+        margin-left: 15px;
+    }
+
+   
+    .desktop-btn {
+        display: none; 
+    }
+
+    .mobile-btn {
+        display: block; 
+        margin-top: 15px;
+    }
+
+    .mobile-btn .btn-primary {
+        display: inline-block;
+        width: 80%;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+ 
+    nav ul {
+        display: none; 
+        position: absolute;
+        top: 100%; 
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        z-index: 1000;
+        border-top: 1px solid #f3f4f6;
+    }
+
+  
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 15px 0; 
+    }
+
+    .hero {
+        min-height: 70vh;
+        background-attachment: scroll; 
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+        width: 90%;
+        margin: 0 auto;
+        margin-bottom: 60px;
+    }
+
+    .btn-white, .btn-outline {
+        width: 100%;
+        text-align: center;
+    }
 }

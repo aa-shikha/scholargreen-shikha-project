@@ -11,24 +11,31 @@
 <body>
 
     <header>
-        <div class="container navbar">
-            <div class="logo">🎓 ScholarGreen</div>
-            <nav>
-                <ul id="navLinks">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#scholarships">Browse</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#team">Team</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-            <a href="#contact" class="btn-primary">Post a Scholarship</a>
-            <div class="menu-icon" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
-            </div>
+    <div class="container navbar">
+        <div class="logo">🎓 ScholarGreen</div>
+        
+        <nav>
+            <ul id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#scholarships">Browse</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                
+                <li class="mobile-btn">
+                    <a href="#contact" class="btn-primary">Post a Scholarship</a>
+                </li>
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn-primary desktop-btn">Post a Scholarship</a>
+
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
         </div>
-    </header>
+    </div>
+</header>
 
     <section class="hero" id="home">
         <div class="hero-overlay"></div> <div class="hero-content text-center">

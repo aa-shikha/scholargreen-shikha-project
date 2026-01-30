@@ -142,8 +142,6 @@ const countDisplay = document.getElementById('countDisplay');
 const noResults = document.getElementById('noResults');
 
 
-// ... Upar Scholarships ka Data waisa hi rahega ...
-
 // 1. UPDATED RENDER FUNCTION
 function renderScholarships(data) {
     grid.innerHTML = '';
@@ -160,7 +158,6 @@ function renderScholarships(data) {
         const card = document.createElement('div');
         card.classList.add('scholarship-card');
 
-        // YAHAN CHANGE KIYA HAI: 'Apply Now' button ab openModal() call karega
         card.innerHTML = `
             <div>
                 <span class="badge">${item.category}</span>
@@ -181,7 +178,7 @@ function renderScholarships(data) {
     });
 }
 // =========================================
-// NEW: MODAL LOGIC (Paste this at the bottom)
+// NEW: MODAL LOGIC 
 // =========================================
 
 const modal = document.getElementById('applyModal');
@@ -190,13 +187,13 @@ const applicationForm = document.getElementById('applicationForm');
 
 // 1. Open Modal Function
 function openModal(scholarshipTitle) {
-    modal.classList.remove('hidden'); // Modal dikhao
-    appScholarshipName.value = scholarshipTitle; // Scholarship ka naam auto-fill karo
+    modal.classList.remove('hidden'); 
+    appScholarshipName.value = scholarshipTitle; 
 }
 
 // 2. Close Modal Function
 function closeModal() {
-    modal.classList.add('hidden'); // Modal chupao
+    modal.classList.add('hidden'); 
 }
 
 // 3. Close when clicking outside the box
@@ -208,14 +205,12 @@ window.onclick = function(event) {
 
 // 4. Handle Form Submission
 applicationForm.addEventListener('submit', function(e) {
-    e.preventDefault(); // Page reload hone se roko
+    e.preventDefault(); 
     
     const name = document.getElementById('appName').value;
     const email = document.getElementById('appEmail').value;
     const scholarship = appScholarshipName.value;
 
-    // Yahan hum backend par data bhej sakte hain
-    // Filhal hum bas alert dikhayenge
     alert(`Success! \n\nName: ${name} \nApplied for: ${scholarship} \n\nWe will contact you at ${email}.`);
     
     // Form clear karo aur band karo
@@ -281,8 +276,25 @@ faqQuestions.forEach(question => {
         
     });
 });
-// 6. MOBILE MENU TOGGLE
+
+// =========================================
+// MOBILE MENU TOGGLE 
+// =========================================
 function toggleMenu() {
     const nav = document.getElementById('navLinks');
+    const icon = document.querySelector('.menu-icon i');
+
+    // 1. Menu ko Show/Hide karo
     nav.classList.toggle('active');
+
+    // 2. Icon ko Change karo (Bars <-> Cross)
+    if (nav.classList.contains('active')) {
+        // Agar menu khula hai to 'Cross' dikhao
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+    } else {
+        // Agar menu band hai to wapas 'Bars' dikhao
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+    }
 }
